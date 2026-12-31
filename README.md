@@ -1,28 +1,34 @@
-# Cost Splitter
+# Shared Expense Splitter
 
-A simple Streamlit application for splitting shared expenses among a group of people.
+A Streamlit application that allocates shared purchase costs among a selected group. Each expense can be divided equally or by individual weights (for example, quantities consumed).
 
-https://costsplitter-asinghalag.streamlit.app/
+## Allocation workflow
 
-## Description
+1. Enter participant names.
+2. Enter an expense amount and choose the people sharing it.
+3. Select an equal or weighted allocation.
+4. Review per-person totals and export a CSV summary.
 
-Cost Splitter is a Python-based web application built with Streamlit. It allows users to input shared expenses, specify how the costs should be split among selected individuals, and view the resulting breakdown of expenses for each person. Additionally, users can export the expense breakdown to a CSV file for further analysis or record-keeping.
+| Method | Calculation |
+| --- | --- |
+| Equal | Expense amount ÷ number of participants |
+| Weighted | Expense amount × individual weight ÷ sum of weights |
 
-## Features
+For an illustrative $60 expense split with weights 1, 2 and 3, the allocations are $10, $20 and $30.
 
-- Add expenses with customizable splitting methods: equal or weighted.
-- Specify quantities for weighted expenses.
-- View real-time updates of the expense breakdown for each person.
-- Delete individual expenses.
-- Export the expense breakdown to a CSV file.
+## Run locally
 
-## Usage
+Requires Python and Streamlit.
 
-1. Clone the repository to your local machine:
+```bash
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
 
-   ```bash
-   git clone https://github.com/your-username/cost-splitter.git
-Install the required dependencies:
+The application opens in the browser. [Previously published demo](https://costsplitter-asinghalag.streamlit.app/) (availability may vary).
 
-   ```bash
-   pip install -r requirements.txt
+## Implementation
+
+[`app.py`](app.py) uses Streamlit session state to track expenses and recalculates totals after additions or deletions. CSV generation uses Python's standard library.
+
+Data is session-scoped and the project does not track actual payments between participants. Future work includes persistence, input validation, settlement optimization and tests for rounding and allocation edge cases.
